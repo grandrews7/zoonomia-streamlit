@@ -21,7 +21,7 @@ with left_col:
 
     @st.cache_data
     def load_data():
-        return pd.read_parquet('df.parquet')
+        return pd.read_parquet('/data/df.parquet')
 
     umap_df = load_data()
     # Downsample to 10k points for visualization
@@ -49,7 +49,7 @@ with right_col:
     def load_tree():
         metadata = pd.read_csv("447_filename_to_species_manually_curated.csv")
         common_names_dict = dict(zip(metadata.filename, metadata.common_name))
-        tree = toytree.tree("447-mammalian-2022v1.nh")
+        tree = toytree.tree("/data/447-mammalian-2022v1.nh")
         tip_labels = tree.get_tip_labels()
         common_tip_labels = [common_names_dict[x] for x in tip_labels]
         return tree, metadata, common_tip_labels
@@ -95,9 +95,9 @@ with right_col:
             tip_labels=labels
         )
 
-    toytree.save(canvas, '/tmp/tree.png')
+    #toytree.save(canvas, '/tmp/tree.png')
 
-    st.image('/tmp/tree.png', caption="Phylogenetic Tree", use_container_width=True)
+    #st.image('/tmp/tree.png', caption="Phylogenetic Tree", use_container_width=True)
     # # Export SVG and render in Streamlit
     # svg_data = toyplot.svg.render(canvas)
     # st.components.v1.html(svg_data, height=700, width=700, scrolling=True)
