@@ -47,7 +47,7 @@ with right_col:
 
     @st.cache_data
     def load_tree():
-        metadata = pd.read_csv("447_filename_to_species_manually_curated.csv")
+        metadata = pd.read_csv("/data/447_filename_to_species_manually_curated.csv")
         common_names_dict = dict(zip(metadata.filename, metadata.common_name))
         tree = toytree.tree("/data/447-mammalian-2022v1.nh")
         tip_labels = tree.get_tip_labels()
